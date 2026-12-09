@@ -40,8 +40,15 @@ def main():
  for name in names:
   for command in COMMANDS[name]:
    result = capture(ROOT, command, "product-" + name, [], 1800)
-   print(name, result["status"], result["run_id"])
-   if result["status"] != "PASS": return 77 if result["status"] == "BLOCKED" else 1
+   print(name, result["status"], result["run_id"], flush=True)
+   if result["status"] != "PASS":
+    for stream in ("stderr", "stdout"):
+     p = ROOT / "verification" / result[stream]
+     if p.is_file():
+      text = p.read_text(errors="replace").strip()
+      if text:
+       print(f"--- {name} {stream} ({result['run_id']}) ---\n{text[-4000:]}", file=sys.stderr, flush=True)
+    return 77 if result["status"] == "BLOCKED" else 1
  return 0
 
 

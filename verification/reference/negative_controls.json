@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "source_unchanged": true,
+  "controls": [
+    {
+      "id": "NC-REVOKE",
+      "scope": "reference model, not runtime mutation score",
+      "detected": true,
+      "baseline": "20261208T062249-799ac46506f6",
+      "mutated": "20261208T062249-6eccb766f2e9",
+      "restored": "20261208T062251-9581f7c73400",
+      "replace_from": "if row is None or not row[\"active\"]:",
+      "replace_to": "if row is None:",
+      "expected_failure_fragment": "Denied not raised",
+      "original_sha256": "afbb641824103e5cac17b84c4c12a5fc15eeb9a588ee767a4f13e1e439fe210a",
+      "mutant_sha256": "f880f2aba4c71a69b67a53aa7a67422f4309863535188666a9ecfa4fc9a15ef2",
+      "curated_files": {
+        "baseline": {
+          "stdout": "revocation-baseline.stdout",
+          "stderr": "revocation-baseline.stderr",
+          "record.json": "revocation-baseline.record.json"
+        },
+        "mutated": {
+          "stdout": "revocation-mutant.stdout",
+          "stderr": "revocation-mutant.stderr",
+          "record.json": "revocation-mutant.record.json"
+        },
+        "restored": {
+          "stdout": "revocation-restored.stdout",
+          "stderr": "revocation-restored.stderr",
+          "record.json": "revocation-restored.record.json"
+        }
+      }
+    },
+    {
+      "id": "NC-ANCESTOR",
+      "scope": "reference model, not runtime mutation score",
+      "detected": true,
+      "baseline": "20261208T062251-acd95415446b",
+      "mutated": "20261208T062252-389b322107a7",
+      "restored": "20261208T062253-fbdf5a200e6e",
+      "replace_from": "for g in chain:",
+      "replace_to": "for g in chain[:1]:",
+      "expected_failure_fragment": "Element counts were not equal",
+      "original_sha256": "afbb641824103e5cac17b84c4c12a5fc15eeb9a588ee767a4f13e1e439fe210a",
+      "mutant_sha256": "a9155bd9656931da7e32b95508e8df70c04eacd9947975b74b458ca16b2bc45a",
+      "curated_files": {
+        "baseline": {
+          "stdout": "ancestor-baseline.stdout",
+          "stderr": "ancestor-baseline.stderr",
+          "record.json": "ancestor-baseline.record.json"
+        },
+        "mutated": {
+          "stdout": "ancestor-mutant.stdout",
+          "stderr": "ancestor-mutant.stderr",
+          "record.json": "ancestor-mutant.record.json"
+        },
+        "restored": {
+          "stdout": "ancestor-restored.stdout",
+          "stderr": "ancestor-restored.stderr",
+          "record.json": "ancestor-restored.record.json"
+        }
+      }
+    },
+    {
+      "id": "NC-GENERATION",
+      "scope": "reference model, not runtime mutation score",
+      "detected": true,
+      "baseline": "20261208T062254-74028dd5c56a",
+      "mutated": "20261208T062255-268521968171",
+      "restored": "20261208T062256-42419b508706",
+      "replace_from": "if r[\"generation\"] != generation:",
+      "replace_to": "if False:  # targeted negative control",
+      "expected_failure_fragment": "Denied not raised",
+      "original_sha256": "afbb641824103e5cac17b84c4c12a5fc15eeb9a588ee767a4f13e1e439fe210a",
+      "mutant_sha256": "8bc9822374ad33895572bfe701f63e619e00bf44fd5324da4b69244a52e49847",
+      "curated_files": {
+        "baseline": {
+          "stdout": "generation-baseline.stdout",
+          "stderr": "generation-baseline.stderr",
+          "record.json": "generation-baseline.record.json"
+        },
+        "mutated": {
+          "stdout": "generation-mutant.stdout",
+          "stderr": "generation-mutant.stderr",
+          "record.json": "generation-mutant.record.json"
+        },
+        "restored": {
+          "stdout": "generation-restored.stdout",
+          "stderr": "generation-restored.stderr",
+          "record.json": "generation-restored.record.json"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+name: Verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference-and-tooling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-12-08
+        with:
+          persist-credentials: false
+      - run: make bootstrap handoff-check
+  product-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Require actual runtime source and lock
+        run: |
+          test -f Cargo.toml && test -f Cargo.lock || { echo 'BLOCKED: runtime implementation is pending'; exit 77; }
+      - name: Install pinned minimal tools on the disposable hosted runner
+        run: sh scripts/install_ci_tools.sh
+      - name: Product checks and benchmark smoke
+        run: make verify
+      - name: Full benchmark on explicit manual run only
+        if: github.event_name == 'workflow_dispatch'
+        run: make benchmark
+# No secrets, deployments, pull_request_target, personal self-hosted runners or
+# fabricated successful runtime job. Missing implementation visibly fails.

@@ -1,0 +1,1 @@
+(module (memory (export "memory") 1 1024) (func (export "run") (result i32) i32.const 0))

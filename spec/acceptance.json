@@ -1,0 +1,313 @@
+{
+  "acceptance_spec_locked": true,
+  "criteria": [
+    {
+      "id": "AC-001",
+      "parent_requirement": "FR-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "A module with an unknown import and a valid module",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Invalid rejected before execution; valid digest-addressed module accepted",
+      "acceptable_tolerance": "zero acceptance of unknown imports",
+      "test_level": "contract/system",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-002",
+      "parent_requirement": "FR-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "A parent grants read A; child requests write A or read B",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Delegation rejected; narrower read A accepted",
+      "acceptable_tolerance": "zero broadened grants",
+      "test_level": "unit/property",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-003",
+      "parent_requirement": "FR-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Two siblings concurrently consume a shared 100-byte root budget",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Sum committed bytes <=100; exact exhaustion rejected atomically",
+      "acceptable_tolerance": "zero overspend",
+      "test_level": "integration/concurrency",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-004",
+      "parent_requirement": "FR-004",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Infinite loop, memory growth and benign worker",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Loop traps/terminates; excess growth rejected; benign result correct",
+      "acceptable_tolerance": "deadline plus <=250 ms termination target",
+      "test_level": "system/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-005",
+      "parent_requirement": "FR-005",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Crash after DB commit but before reply; resubmit same run/ordinal",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "One local object mutation; identical recorded result; changed payload rejected",
+      "acceptable_tolerance": "exact equality; zero duplicate effect",
+      "test_level": "integration/fault",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-006",
+      "parent_requirement": "FR-006",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Barrier-controlled revoke/cancel races with pending effect calls",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "No new effect commits after acknowledgement; prior commits remain",
+      "acceptable_tolerance": "zero ordering violations",
+      "test_level": "system/concurrency",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-007",
+      "parent_requirement": "FR-007",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Kill worker at each named boundary; restart supervisor",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Interrupted attempt fenced; recovery uses recorded results and current grant validity",
+      "acceptable_tolerance": "zero stale-generation effect",
+      "test_level": "system/fault",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-008",
+      "parent_requirement": "FR-008",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Replay transcript, then alter input/module/one call",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Valid replay produces same result without writes; mismatch fails",
+      "acceptable_tolerance": "exact transcript sequence",
+      "test_level": "e2e/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-009",
+      "parent_requirement": "FR-009",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Fresh deterministic demo with allowed and forbidden object",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Actual CLI output and escaped inspector show both decisions",
+      "acceptable_tolerance": "no authored fake transcript",
+      "test_level": "e2e",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-010",
+      "parent_requirement": "FR-010",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Oversized frame, duplicate key, unknown version, bad ordinal",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Stable error or connection closure; no effect or unbounded allocation",
+      "acceptable_tolerance": "zero crash or unauthorized effect",
+      "test_level": "contract/fuzz",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-011",
+      "parent_requirement": "SEC-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Guests import filesystem/socket/process/environment facilities",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Module linking denied; no corresponding host resource touched",
+      "acceptable_tolerance": "zero unintended resource access",
+      "test_level": "system/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-012",
+      "parent_requirement": "SEC-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Expired/revoked ancestor and attempted capability widening",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "All descendants denied; independent known-good grants still work",
+      "acceptable_tolerance": "zero unauthorized acceptance",
+      "test_level": "property/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-013",
+      "parent_requirement": "SEC-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Boundary and integer-overflow guest pointer/length pairs",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Validation denies unsafe ranges before memory access or mutation",
+      "acceptable_tolerance": "zero host panic/crash; bounded allocation",
+      "test_level": "fuzz/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-014",
+      "parent_requirement": "SEC-004",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Inspect child environment and release tree; run scans",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "No inherited secrets/credentials; scans/report reviewed",
+      "acceptable_tolerance": "no unreviewed material finding",
+      "test_level": "system/release",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-015",
+      "parent_requirement": "SEC-005",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Delete/reorder/change transcript record relative to saved root hash",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Verifier rejects altered bundle; limitation of root replacement documented",
+      "acceptable_tolerance": "exact detection for selected corruptions",
+      "test_level": "contract/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-016",
+      "parent_requirement": "REL-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Fault injection before/after commit and stale reply injection",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Committed result retained; noncommitted mutation absent; stale reply ignored",
+      "acceptable_tolerance": "exact expected state",
+      "test_level": "system/fault",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-017",
+      "parent_requirement": "REL-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Inject SQLite FULL/IOERR and evidence write failure",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "No success acknowledgement for uncommitted effect; diagnostic bounded",
+      "acceptable_tolerance": "zero false success",
+      "test_level": "integration/fault",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-018",
+      "parent_requirement": "REL-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Saturate 8 workers, enqueue 32, exceed limits",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Excess rejected with OVERLOADED; cancellation frees slots",
+      "acceptable_tolerance": "8 active /32 queued maxima; no silent loss",
+      "test_level": "system",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-019",
+      "parent_requirement": "NFR-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Clean Linux checkout after dependencies installed; disable network",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Core demo/tests execute without model or cloud account",
+      "acceptable_tolerance": "all core checks actually run",
+      "test_level": "clean-environment",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-020",
+      "parent_requirement": "NFR-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Budget ledger includes repo/tools/caches/worktrees/temp; reserve oversized write",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Unsafe allocation prevented; disk measurements and all roots recorded",
+      "acceptable_tolerance": "15,000,000,000 byte hard cap; lower operational thresholds",
+      "test_level": "system/tooling",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-021",
+      "parent_requirement": "NFR-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Guest output contains HTML and terminal escape payloads",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Inspector escapes content; logs strip/control-encode unsafe content; keyboard navigation works",
+      "acceptable_tolerance": "no executable interpolation",
+      "test_level": "e2e/manual-or-browser",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-022",
+      "parent_requirement": "NFR-004",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "New checkout with lockfile and pinned tools",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Build/lint/static/tests/demo produce source-bound evidence",
+      "acceptable_tolerance": "zero skipped mandatory checks",
+      "test_level": "clean-environment",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-023",
+      "parent_requirement": "PERF-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Warm no-op workload, n>=1000, 5 independent runs",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Report p50/p95/p99 and raw samples; p95 target <=50 ms",
+      "acceptable_tolerance": "target host disclosed; no fabricated result",
+      "test_level": "performance",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-024",
+      "parent_requirement": "PERF-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "100 cancellation/revocation samples at declared load",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Report termination percentiles and no post-ack effect commits",
+      "acceptable_tolerance": "p95<=250ms target; zero authorization violations",
+      "test_level": "performance/security",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-025",
+      "parent_requirement": "PERF-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "8 active and 32 queued tiny runs; process-tree RSS sampling",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Measure aggregate memory and bounded rejection",
+      "acceptable_tolerance": "target <=2 GiB; no host-independent promise",
+      "test_level": "performance",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-026",
+      "parent_requirement": "EVAL-001",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Targeted mutants disable authorization/replay/generation guards",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Selected acceptance tests PASS -> expected FAIL -> restored PASS",
+      "acceptable_tolerance": "all critical selected mutants killed",
+      "test_level": "mutation",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-027",
+      "parent_requirement": "EVAL-002",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Runner executes success, failure, timeout and nonexistent command",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Manifest status follows actual exit/timeout; output hashes verify",
+      "acceptable_tolerance": "no manual PASS path",
+      "test_level": "unit/tooling",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    },
+    {
+      "id": "AC-028",
+      "parent_requirement": "EVAL-003",
+      "precondition": "Applicable core implementation built in declared test environment; independent fixtures loaded",
+      "input": "Read-only reviewer findings then fixes and fresh environment",
+      "behavior": "Execute the named scenario against the real applicable boundary; capture outputs and state",
+      "expected_result": "Finding report predates fixes; affected checks rerun; public audit recorded",
+      "acceptable_tolerance": "no unresolved CRITICAL/HIGH core issue",
+      "test_level": "review/clean-environment",
+      "evidence_type": "machine run manifest + raw output + structured assertion result; reviewed source"
+    }
+  ]
+}

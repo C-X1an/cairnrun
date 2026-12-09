@@ -1,0 +1,11 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE objects (id TEXT PRIMARY KEY, data BLOB NOT NULL, digest TEXT NOT NULL, mutable INTEGER NOT NULL CHECK(mutable IN (0,1)), CHECK(length(data)<=1048576));
+CREATE TABLE grants (id TEXT PRIMARY KEY, subject TEXT NOT NULL, parent_id TEXT REFERENCES grants(id), expires_ms INTEGER NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)), max_calls INTEGER NOT NULL CHECK(max_calls>=0), max_bytes INTEGER NOT NULL CHECK(max_bytes>=0), used_calls INTEGER NOT NULL DEFAULT 0 CHECK(used_calls>=0 AND used_calls<=max_calls), used_bytes INTEGER NOT NULL DEFAULT 0 CHECK(used_bytes>=0 AND used_bytes<=max_bytes));
+CREATE TABLE grant_objects (grant_id TEXT NOT NULL REFERENCES grants(id), object_id TEXT NOT NULL REFERENCES objects(id), operation TEXT NOT NULL CHECK(operation IN ('read','write')), PRIMARY KEY(grant_id,object_id,operation));
+CREATE TABLE runs (id TEXT PRIMARY KEY, subject TEXT NOT NULL, module_digest TEXT NOT NULL, input_digest TEXT NOT NULL, engine_fingerprint TEXT NOT NULL, grant_id TEXT NOT NULL REFERENCES grants(id), idempotency_key TEXT NOT NULL, request_digest TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('queued','running','succeeded','failed','cancelled','interrupted')), generation INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0, next_ordinal INTEGER NOT NULL DEFAULT 0, created_ms INTEGER NOT NULL, UNIQUE(subject,idempotency_key));
+CREATE TABLE handles (run_id TEXT NOT NULL REFERENCES runs(id), handle INTEGER NOT NULL CHECK(handle>=0), object_id TEXT NOT NULL REFERENCES objects(id), PRIMARY KEY(run_id,handle));
+CREATE TABLE calls (run_id TEXT NOT NULL REFERENCES runs(id), ordinal INTEGER NOT NULL CHECK(ordinal>=0), argument_digest TEXT NOT NULL, response BLOB NOT NULL, status TEXT NOT NULL, generation INTEGER NOT NULL, previous_hash TEXT NOT NULL, event_hash TEXT NOT NULL, PRIMARY KEY(run_id,ordinal));
+CREATE TABLE transitions (seq INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT REFERENCES runs(id), grant_id TEXT REFERENCES grants(id), kind TEXT NOT NULL, generation INTEGER, committed_ms INTEGER NOT NULL);
+CREATE INDEX runs_state_created ON runs(state,created_ms);
+CREATE INDEX grants_parent ON grants(parent_id);

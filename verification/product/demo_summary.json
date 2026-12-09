@@ -1,0 +1,36 @@
+{
+  "allowed_run": {
+    "bundle_dir": ".local/demo/state/exports/demo_allowed",
+    "emitted_output": "triage:inventory_ok;seed=20261208;files=3\n",
+    "exit_code": 0,
+    "fuel_consumed": 21,
+    "head_hash": "df24b54cf451542032fc34fa3f46f0de627b05fd85206cbbcf7f4c75eb64090b",
+    "run_id": "demo_allowed",
+    "state": "succeeded"
+  },
+  "caveat": "Under the pinned Wasmtime/Linux host assumptions, this guest ABI enforces explicitly granted object operations and bounded limits; worker processes are not by themselves proof against native engine escape or malicious host root.",
+  "engine_fingerprint": "wasmtime-48.0.11|abi=cairnrun_v1|fuel=1|epoch=1|nan_canon=1|threads=0|mem64=0|multi_mem=0|comp=0|rsimd=0",
+  "forbidden_run": {
+    "bundle_dir": ".local/demo/state/exports/demo_forbidden",
+    "error_code": "DENIED",
+    "exit_code": -4,
+    "invalid_calls": 1,
+    "run_id": "demo_forbidden",
+    "state": "failed"
+  },
+  "inspector_html": ".local/demo/report.html",
+  "offline_replay": {
+    "calls_replayed": 2,
+    "exit_code": 0,
+    "head_hash": "df24b54cf451542032fc34fa3f46f0de627b05fd85206cbbcf7f4c75eb64090b",
+    "live_effects_executed": 0,
+    "run_id": "demo_allowed"
+  },
+  "parent_revocation": {
+    "child_submit_outcome": "REVOKED",
+    "revoked_grant": "demo_root",
+    "sequence": 9
+  },
+  "scope": "cairnrun-real-wasmtime-product-demo",
+  "seed": 20261208
+}

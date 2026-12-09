@@ -1,0 +1,6 @@
+test_recovery_replays_only_current_authority (test_broker.BrokerTests.test_recovery_replays_only_current_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK

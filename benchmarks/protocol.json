@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "TARGETS - NOT YET MEASURED",
+  "seed": 20261208,
+  "warmup": 100,
+  "samples_per_trial": 1000,
+  "trials": 5,
+  "concurrency": [
+    1,
+    4,
+    8
+  ],
+  "host_reference": {
+    "vcpu": 4,
+    "ram_gib": 8,
+    "filesystem": "local SSD"
+  },
+  "statistics": [
+    "p50",
+    "p95",
+    "p99",
+    "failure counts",
+    "trial variation"
+  ],
+  "limits": {
+    "warm_noop_p95_ms": 50,
+    "cancel_reap_p95_ms": 250,
+    "active": 8,
+    "queued": 32,
+    "rss_gib": 2
+  },
+  "report_all_samples": true
+}

@@ -1,0 +1,18 @@
+test_recovery_replays_only_current_authority (test_broker.BrokerTests.test_recovery_replays_only_current_authority) ... FAIL
+
+======================================================================
+FAIL: test_recovery_replays_only_current_authority (test_broker.BrokerTests.test_recovery_replays_only_current_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-3pmh04n1/tests/reference/test_broker.py", line 116, in test_recovery_replays_only_current_authority
+    self.code("STALE_GENERATION", lambda: self.b.call("run", 0, 1, "write", 1, payload=b"x"))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-3pmh04n1/tests/reference/test_broker.py", line 30, in code
+    with self.assertRaisesRegex(Denied, "^" + code + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Denied not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (failures=1)

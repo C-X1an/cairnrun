@@ -1,0 +1,39 @@
+[Unit]
+Description=CairnRun Local Capability-Scoped Wasm Tool Runner
+After=local-fs.target
+ConditionPathIsDirectory=/var/lib/cairnrun
+
+[Service]
+Type=simple
+User=cairnrun
+Group=cairnrun
+UMask=0077
+Environment=LANG=C
+Environment=TZ=UTC
+Environment=CAIRNRUN_DATA_DIR=/var/lib/cairnrun
+Environment=CAIRNRUN_SOCKET=/var/lib/cairnrun/control.sock
+ExecStart=/usr/local/bin/cairnrun serve --data-dir /var/lib/cairnrun --config /etc/cairnrun/default.toml
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=10s
+
+# Defense-in-depth hardening (NOT a substitute for Wasmtime/host TCB assumptions)
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectClock=true
+ReadWritePaths=/var/lib/cairnrun
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

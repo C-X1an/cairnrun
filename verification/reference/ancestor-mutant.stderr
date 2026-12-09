@@ -1,0 +1,17 @@
+test_shared_parent_budget_with_concurrent_siblings (test_broker.BrokerTests.test_shared_parent_budget_with_concurrent_siblings) ... FAIL
+
+======================================================================
+FAIL: test_shared_parent_budget_with_concurrent_siblings (test_broker.BrokerTests.test_shared_parent_budget_with_concurrent_siblings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-0c19f8lv/tests/reference/test_broker.py", line 101, in test_shared_parent_budget_with_concurrent_siblings
+    self.assertCountEqual(outcomes, ["committed", "LIMIT"])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Element counts were not equal:
+First has 2, Second has 1:  'committed'
+First has 0, Second has 1:  'LIMIT'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (failures=1)

@@ -1,0 +1,81 @@
+{
+  "config_path": "benchmarks/smoke.json",
+  "config_status": "SMOKE ONLY - NOT PERFORMANCE ACCEPTANCE",
+  "environment": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "engine_fingerprint": "wasmtime-48.0.11|abi=cairnrun_v1|fuel=1|epoch=1|nan_canon=1|threads=0|mem64=0|multi_mem=0|comp=0|rsimd=0",
+    "kernel": "Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "logical_cpus": 20,
+    "profile": "debug",
+    "ram_mib": 15843,
+    "sqlite_version": "3.54.1"
+  },
+  "observed": {
+    "broker_rw_1kib_depth4": {
+      "count_failed": 0,
+      "count_ok": 10,
+      "max_ms": 72.434931,
+      "mean_ms": 63.936737799999996,
+      "min_ms": 58.132433,
+      "p50_ms": 61.257997,
+      "p95_ms": 72.434931,
+      "p99_ms": 72.434931
+    },
+    "cancel_reap": {
+      "active_effects_observed_samples": 10,
+      "latency": {
+        "count_failed": 0,
+        "count_ok": 10,
+        "max_ms": 10.931723,
+        "mean_ms": 8.4312671,
+        "min_ms": 6.977181,
+        "p50_ms": 8.019978,
+        "p95_ms": 10.931723,
+        "p99_ms": 10.931723
+      },
+      "post_cancel_effect_violations": 0
+    },
+    "overload_rss": {
+      "admitted": 40,
+      "peak_process_tree_rss_bytes": 333385728,
+      "peak_process_tree_rss_mib": 317.94140625,
+      "rejected_overloaded": 8,
+      "rss_sample_count": 25
+    },
+    "warm_noop": {
+      "c1": {
+        "aggregate": {
+          "count_failed": 0,
+          "count_ok": 10,
+          "max_ms": 55.744335,
+          "mean_ms": 48.4111466,
+          "min_ms": 41.868195,
+          "p50_ms": 47.921282,
+          "p95_ms": 55.744335,
+          "p99_ms": 55.744335
+        },
+        "trials": [
+          {
+            "count_failed": 0,
+            "count_ok": 10,
+            "max_ms": 55.744335,
+            "mean_ms": 48.4111466,
+            "min_ms": 41.868195,
+            "p50_ms": 47.921282,
+            "p95_ms": 55.744335,
+            "p99_ms": 55.744335
+          }
+        ]
+      }
+    }
+  },
+  "samples_path": ".local/benchmark-smoke/samples.jsonl",
+  "seed": 20261208,
+  "status": "PASS",
+  "targets": {
+    "cancel_reap_p95_ms": 250.0,
+    "max_rss_gib": 2.0,
+    "note": "Targets are evaluation targets, not host-independent guarantees.",
+    "warm_noop_p95_ms": 50.0
+  }
+}

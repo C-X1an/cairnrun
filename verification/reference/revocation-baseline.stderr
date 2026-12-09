@@ -1,0 +1,6 @@
+test_parent_revocation_blocks_child_and_cached_response (test_broker.BrokerTests.test_parent_revocation_blocks_child_and_cached_response) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+OK

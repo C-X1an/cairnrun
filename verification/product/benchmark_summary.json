@@ -1,0 +1,249 @@
+{
+  "config_path": "benchmarks/protocol.json",
+  "config_status": "TARGETS - NOT YET MEASURED",
+  "environment": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "engine_fingerprint": "wasmtime-48.0.11|abi=cairnrun_v1|fuel=1|epoch=1|nan_canon=1|threads=0|mem64=0|multi_mem=0|comp=0|rsimd=0",
+    "kernel": "Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "logical_cpus": 20,
+    "profile": "release",
+    "ram_mib": 15843,
+    "sqlite_version": "3.54.1"
+  },
+  "observed": {
+    "broker_rw_1kib_depth4": {
+      "count_failed": 0,
+      "count_ok": 100,
+      "max_ms": 47.763595,
+      "mean_ms": 18.16340081,
+      "min_ms": 7.511058,
+      "p50_ms": 14.502344,
+      "p95_ms": 40.497773,
+      "p99_ms": 43.91023
+    },
+    "cancel_reap": {
+      "active_effects_observed_samples": 100,
+      "latency": {
+        "count_failed": 0,
+        "count_ok": 100,
+        "max_ms": 11.781442,
+        "mean_ms": 4.635440559999999,
+        "min_ms": 2.196057,
+        "p50_ms": 3.556628,
+        "p95_ms": 9.344439,
+        "p99_ms": 10.2793
+      },
+      "post_cancel_effect_violations": 0
+    },
+    "overload_rss": {
+      "admitted": 40,
+      "peak_process_tree_rss_bytes": 109105152,
+      "peak_process_tree_rss_mib": 104.05078125,
+      "rejected_overloaded": 8,
+      "rss_sample_count": 16
+    },
+    "warm_noop": {
+      "c1": {
+        "aggregate": {
+          "count_failed": 0,
+          "count_ok": 5000,
+          "max_ms": 46.516041,
+          "mean_ms": 13.472693829,
+          "min_ms": 5.770522,
+          "p50_ms": 11.791858,
+          "p95_ms": 26.169202,
+          "p99_ms": 33.983195
+        },
+        "trials": [
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 29.312265,
+            "mean_ms": 12.527755308,
+            "min_ms": 6.24331,
+            "p50_ms": 11.468402,
+            "p95_ms": 21.145814,
+            "p99_ms": 24.572555
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 30.191285,
+            "mean_ms": 11.986488381,
+            "min_ms": 5.770522,
+            "p50_ms": 11.186556,
+            "p95_ms": 19.58938,
+            "p99_ms": 22.5904
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 30.91615,
+            "mean_ms": 12.250450152,
+            "min_ms": 6.437918,
+            "p50_ms": 11.400665,
+            "p95_ms": 19.820506,
+            "p99_ms": 23.04821
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 46.516041,
+            "mean_ms": 15.224841471000001,
+            "min_ms": 6.113692,
+            "p50_ms": 12.894662,
+            "p95_ms": 31.728762,
+            "p99_ms": 36.181956
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 43.545832,
+            "mean_ms": 15.373933833,
+            "min_ms": 6.111046,
+            "p50_ms": 12.791806,
+            "p95_ms": 32.054777,
+            "p99_ms": 35.797382
+          }
+        ]
+      },
+      "c4": {
+        "aggregate": {
+          "count_failed": 0,
+          "count_ok": 5000,
+          "max_ms": 67.2317,
+          "mean_ms": 16.3364646402,
+          "min_ms": 8.841863,
+          "p50_ms": 15.963454,
+          "p95_ms": 21.436843,
+          "p99_ms": 25.55655
+        },
+        "trials": [
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 29.331204,
+            "mean_ms": 15.534848077,
+            "min_ms": 8.846462,
+            "p50_ms": 15.205978,
+            "p95_ms": 19.98385,
+            "p99_ms": 21.792087
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 28.738815,
+            "mean_ms": 15.791040216,
+            "min_ms": 8.841863,
+            "p50_ms": 15.568983,
+            "p95_ms": 20.428849,
+            "p99_ms": 24.340685
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 36.964634,
+            "mean_ms": 15.851451796,
+            "min_ms": 9.202475,
+            "p50_ms": 15.477829,
+            "p95_ms": 20.09124,
+            "p99_ms": 25.131586
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 39.519279,
+            "mean_ms": 17.83961339,
+            "min_ms": 9.785117,
+            "p50_ms": 17.445021,
+            "p95_ms": 23.120339,
+            "p99_ms": 27.287457
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 67.2317,
+            "mean_ms": 16.665369721999998,
+            "min_ms": 9.150373,
+            "p50_ms": 16.216241,
+            "p95_ms": 21.77529,
+            "p99_ms": 31.826064
+          }
+        ]
+      },
+      "c8": {
+        "aggregate": {
+          "count_failed": 0,
+          "count_ok": 5000,
+          "max_ms": 65.964515,
+          "mean_ms": 31.7918144014,
+          "min_ms": 9.144499,
+          "p50_ms": 31.425559,
+          "p95_ms": 40.161815,
+          "p99_ms": 45.246178
+        },
+        "trials": [
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 49.843201,
+            "mean_ms": 31.374530170000003,
+            "min_ms": 9.144499,
+            "p50_ms": 31.050899,
+            "p95_ms": 39.310552,
+            "p99_ms": 44.246195
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 49.539367,
+            "mean_ms": 31.263535795000003,
+            "min_ms": 9.968648,
+            "p50_ms": 30.879939,
+            "p95_ms": 39.05824,
+            "p99_ms": 43.499594
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 50.069446,
+            "mean_ms": 30.951043460999998,
+            "min_ms": 12.182073,
+            "p50_ms": 30.530068,
+            "p95_ms": 39.329334,
+            "p99_ms": 44.164519
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 47.31114,
+            "mean_ms": 31.652139078,
+            "min_ms": 13.385566,
+            "p50_ms": 31.475104,
+            "p95_ms": 39.152282,
+            "p99_ms": 42.24699
+          },
+          {
+            "count_failed": 0,
+            "count_ok": 1000,
+            "max_ms": 65.964515,
+            "mean_ms": 33.717823503,
+            "min_ms": 11.609987,
+            "p50_ms": 33.349283,
+            "p95_ms": 43.565098,
+            "p99_ms": 49.204821
+          }
+        ]
+      }
+    }
+  },
+  "samples_path": ".local/benchmarks/samples.jsonl",
+  "seed": 20261208,
+  "status": "PASS",
+  "targets": {
+    "cancel_reap_p95_ms": 250.0,
+    "max_rss_gib": 2.0,
+    "note": "Targets are evaluation targets, not host-independent guarantees.",
+    "warm_noop_p95_ms": 50.0
+  }
+}

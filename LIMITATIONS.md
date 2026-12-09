@@ -1,0 +1,18 @@
+# Limits and evidence boundaries
+
+CairnRun is an experimental local engineering runtime implementing capability-scoped WebAssembly execution and transactional SQLite local effects. It is not a universal agent sandbox, production service, or third-party audited security product.
+
+## Architectural & Security Boundaries
+- **Narrow guest model:** Supports small core-WebAssembly modules (`<= 16 MiB`) targeting the explicit 4-function `cairnrun_v1` ABI (`input_read`, `object_read`, `object_write`, `emit`). No arbitrary native binaries, Python/shell execution, general WASI, or guest network I/O.
+- **Trusted host components:** The local owner account, supervisor/broker process, SQLite state directory, OS kernel, and pinned Wasmtime (`48.0.11`) engine are inside the trusted computing base. CairnRun does not protect against a malicious local owner/root or a native Wasmtime/Cranelift codegen escape.
+- **Process isolation boundary:** Worker child processes (`cairnrun __worker`) provide lifecycle/reaping isolation, sanitized environments (`LANG=C`, `TZ=UTC`, `CAIRNRUN_WORKER=1`), and closed inherited file descriptors (`>= 4`), while module validation runs in a bounded subprocess (`cairnrun __validate-module` with 512 MiB `RLIMIT_AS` and 5s timeout). Worker processes are not by themselves a full seccomp/VM sandbox unless combined with additional OS hardening (such as the optional systemd unit in `infra/cairnrun.service`).
+- **Local vs external effects:** SQLite object mutations, ancestor quota debits, and hash-chained journal entries commit atomically inside a single `BEGIN IMMEDIATE` WAL transaction. Arbitrary external HTTP/API side effects are out of scope and cannot be made universally exactly-once by local journaling.
+- **Revocation semantics:** Grant revocation and run cancellation prevent any new local effect commits after acknowledgement. They cannot retract data already read or undo writes already committed before acknowledgement.
+- **Resource & timing limits:** Fuel meters deterministic Wasm instructions but is not a wall-clock limit by itself; CairnRun pairs fuel with Wasmtime epoch interruption and a Condvar-signaled supervisor wall-deadline watchdog (`SIGKILL` to the worker process group).
+- **Replay scope:** Offline replay (`cairnrun replay`) is bound to the pinned `engine_fingerprint` (`wasmtime-48.0.11`, `wasm_relaxed_simd=false`, canonical NaNs), recorded input digest, module digest, and host-call journal. Upgrading Wasmtime or changing execution flags invalidates exact replay across versions by design.
+
+## Measurement & Verification Boundaries
+- **Benchmark filesystem caveat:** Published release benchmarks (`BENCHMARKS.md`) were measured on WSL2 Linux inside a kernel-enforced 8 GB `tmpfs` mount namespace (`3.2 GiB` used). Physical SSD `fsync` latency under `synchronous=FULL` is not exercised by `tmpfs`; re-measure on target hardware before citing host-specific performance.
+- **Disk quota caveat:** Build and test execution was bounded by a kernel-enforced 8 GB `tmpfs` volume (verified with `ENOSPC` via `scripts/quota_proof.py`) plus `scripts/disk_guard.py`, keeping total attributable footprint under 15 GB. On arbitrary user hosts without a dedicated quota/volume, `disk_guard.py` is accounting-only and cannot enforce a hard OS limit.
+- **Evidence integrity:** Machine-captured logs, SHA-256 hashes, and targeted negative controls (`7/7` product mutants killed) detect accidental regressions and missing assertions, but are not cryptographic proof against a malicious maintainer. Independent reproduction (`make verify`, `make clean-verify`) and public CI remain essential.
+- **No production claims:** No external users, hosted deployment, external security audit, or SLA is claimed.

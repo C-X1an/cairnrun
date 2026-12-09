@@ -1,0 +1,20 @@
+# Product-generated artifacts only. Publication uses public-files.json too.
+.local/
+verification/raw/
+verification/run_manifest.jsonl
+verification/reference_negative_controls.json
+verification/product_negative_controls.json
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.db-wal
+*.db-shm
+target/
+dist/
+.codex/
+AGENTS.override.md

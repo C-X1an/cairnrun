@@ -1,0 +1,18 @@
+test_parent_revocation_blocks_child_and_cached_response (test_broker.BrokerTests.test_parent_revocation_blocks_child_and_cached_response) ... FAIL
+
+======================================================================
+FAIL: test_parent_revocation_blocks_child_and_cached_response (test_broker.BrokerTests.test_parent_revocation_blocks_child_and_cached_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-5ja9_0c7/tests/reference/test_broker.py", line 52, in test_parent_revocation_blocks_child_and_cached_response
+    self.code("REVOKED", lambda: self.b.call("childrun", 0, 0, "read", 0))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-5ja9_0c7/tests/reference/test_broker.py", line 30, in code
+    with self.assertRaisesRegex(Denied, "^" + code + "$"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Denied not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=1)

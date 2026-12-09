@@ -1,0 +1,15 @@
+test_acceptance_tamper_detected (test_tooling.ToolsTests.test_acceptance_tamper_detected) ... ok
+test_disk_allows_only_explicitly_counted_symlink_targets (test_tooling.ToolsTests.test_disk_allows_only_explicitly_counted_symlink_targets) ... ok
+test_disk_counts_roots_and_rejects_symlink (test_tooling.ToolsTests.test_disk_counts_roots_and_rejects_symlink) ... ok
+test_evidence_bounds_logs (test_tooling.ToolsTests.test_evidence_bounds_logs) ... ok
+test_evidence_captures_failure_not_pass (test_tooling.ToolsTests.test_evidence_captures_failure_not_pass) ... ok
+test_evidence_does_not_inherit_api_secret (test_tooling.ToolsTests.test_evidence_does_not_inherit_api_secret) ... ok
+test_evidence_preserves_blocked_and_timeout (test_tooling.ToolsTests.test_evidence_preserves_blocked_and_timeout) ... ok
+test_export_denies_key_patterns_and_symlinks (test_tooling.ToolsTests.test_export_denies_key_patterns_and_symlinks) ... ok
+test_export_denies_private_paths (test_tooling.ToolsTests.test_export_denies_private_paths) ... ok
+test_source_hash_changes_but_ignores_evidence (test_tooling.ToolsTests.test_source_hash_changes_but_ignores_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.479s
+
+OK

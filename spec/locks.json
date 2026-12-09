@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "spec/acceptance.json": "593101dfc6e7e2bc4a2cc9fd2415f62eece77ee27a251a33f881b2289c1e4f2f",
+    "spec/requirements.json": "e74569c17b096c6eaf41668df40ab758faa12455f8e2c11e34c09c972bc11f73",
+    "ACCEPTANCE_SPEC.md": "8f216f95cd78a3212a4374a4a9757feb4f8eb075a56c1cc2024d1646d673c6a2"
+  }
+}

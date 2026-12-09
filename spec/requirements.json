@@ -1,0 +1,114 @@
+[
+  {
+    "id": "FR-001",
+    "text": "Load digest-addressed Wasm modules and deterministic input objects; reject unknown imports and precompiled native artifacts."
+  },
+  {
+    "id": "FR-002",
+    "text": "Issue run-bound grants and attenuated child grants over exact object IDs and read/write operations; no ambient host capabilities."
+  },
+  {
+    "id": "FR-003",
+    "text": "Broker every object access with lineage, expiry, generation, state and shared quota checks in the commit transaction."
+  },
+  {
+    "id": "FR-004",
+    "text": "Execute guests in separate worker processes with Wasmtime fuel, memory/table limits and supervisor deadlines."
+  },
+  {
+    "id": "FR-005",
+    "text": "Persist local effects, consumed quota and corresponding result records atomically; enforce (run_id, ordinal) identity."
+  },
+  {
+    "id": "FR-006",
+    "text": "Cancel runs and revoke a grant subtree; forbid new effect commits after the corresponding acknowledgement."
+  },
+  {
+    "id": "FR-007",
+    "text": "Recover interrupted deterministic runs by replaying committed call results and only executing unseen calls under current authority."
+  },
+  {
+    "id": "FR-008",
+    "text": "Replay a transcript offline without performing new effects; reject call, input or engine-fingerprint mismatch."
+  },
+  {
+    "id": "FR-009",
+    "text": "Provide useful CLI artifact-triage demo and escaped offline inspector from actual execution."
+  },
+  {
+    "id": "FR-010",
+    "text": "Expose bounded local Unix-socket control protocol v1, stable errors and versioned schemas."
+  },
+  {
+    "id": "SEC-001",
+    "text": "Guests have no filesystem, network, process, environment, clock or random imports; unknown imports fail closed."
+  },
+  {
+    "id": "SEC-002",
+    "text": "Authority cannot increase through delegation; ancestor revocation and aggregate budgets apply to descendants."
+  },
+  {
+    "id": "SEC-003",
+    "text": "Validate all guest pointers, lengths, signed integers, request frames and IPC sequencing before allocation or effect."
+  },
+  {
+    "id": "SEC-004",
+    "text": "No secret inheritance, public hostile upload endpoint or trusted PR execution; dependency and release scans required."
+  },
+  {
+    "id": "SEC-005",
+    "text": "Tampered or truncated transcripts are detected relative to a retained trusted manifest; no claim against root replacement."
+  },
+  {
+    "id": "REL-001",
+    "text": "Crash tests cover before transaction, before commit, after commit before reply, and stale worker generation."
+  },
+  {
+    "id": "REL-002",
+    "text": "Disk-full, log-write and database errors fail closed; successful acknowledgement follows durable commit."
+  },
+  {
+    "id": "REL-003",
+    "text": "Admission limits 8 active workers / 32 queued runs; bounded per-subject queue and no silent task drops."
+  },
+  {
+    "id": "NFR-001",
+    "text": "Linux x86_64 reference environment; macOS/Windows require Linux VM/WSL for system claims; offline demo after bootstrap."
+  },
+  {
+    "id": "NFR-002",
+    "text": "Project-attributable local storage stays below 15,000,000,000 bytes including tools, caches, worktrees and temporary exports."
+  },
+  {
+    "id": "NFR-003",
+    "text": "Structured logs exclude raw secrets and escape untrusted strings; inspector works keyboard-only with semantic HTML."
+  },
+  {
+    "id": "NFR-004",
+    "text": "Fresh-checkout build and all mandatory checks are reproducible; generated artifacts identify source/toolchain."
+  },
+  {
+    "id": "PERF-001",
+    "text": "TARGET: warm no-op execution p95 <= 50 ms at concurrency 1 on declared 4-vCPU/8-GiB Linux host; report actual hardware."
+  },
+  {
+    "id": "PERF-002",
+    "text": "TARGET: cancel/revoke acknowledgement to zero subsequent new local effect commits = zero violations; worker termination p95 <= 250 ms."
+  },
+  {
+    "id": "PERF-003",
+    "text": "TARGET: 8 active plus 32 queued tiny runs remain under 2 GiB aggregate resident memory; overload is explicitly rejected."
+  },
+  {
+    "id": "EVAL-001",
+    "text": "Every critical invariant has a negative control and an independent test; tests are not replaced by copied implementation logic."
+  },
+  {
+    "id": "EVAL-002",
+    "text": "Machine capture command, source, timestamps, exit code and output hashes; distinguish execution success from criterion evidence."
+  },
+  {
+    "id": "EVAL-003",
+    "text": "Independent read-only review precedes fixes; clean environment and final public release audit are required."
+  }
+]

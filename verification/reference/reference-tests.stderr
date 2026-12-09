@@ -1,0 +1,20 @@
+test_actual_child_process_crash_before_and_after_commit (test_broker.BrokerTests.test_actual_child_process_crash_before_and_after_commit) ... ok
+test_allowed_read_and_denied_object (test_broker.BrokerTests.test_allowed_read_and_denied_object) ... ok
+test_attenuation_no_escalation (test_broker.BrokerTests.test_attenuation_no_escalation) ... ok
+test_before_commit_rolls_back_effect_quota_and_journal (test_broker.BrokerTests.test_before_commit_rolls_back_effect_quota_and_journal) ... ok
+test_cancel_fences_old_and_new_generation (test_broker.BrokerTests.test_cancel_fences_old_and_new_generation) ... ok
+test_expiry_and_delegation_limits (test_broker.BrokerTests.test_expiry_and_delegation_limits) ... ok
+test_idempotence_no_double_charge_and_payload_conflict (test_broker.BrokerTests.test_idempotence_no_double_charge_and_payload_conflict) ... ok
+test_invalid_numbers_and_payload_bounds (test_broker.BrokerTests.test_invalid_numbers_and_payload_bounds) ... ok
+test_parent_revocation_blocks_child_and_cached_response (test_broker.BrokerTests.test_parent_revocation_blocks_child_and_cached_response) ... ok
+test_recovery_replays_only_current_authority (test_broker.BrokerTests.test_recovery_replays_only_current_authority) ... ok
+test_reply_loss_persists_exactly_one_local_effect (test_broker.BrokerTests.test_reply_loss_persists_exactly_one_local_effect) ... ok
+test_request_key_is_bound_to_request (test_broker.BrokerTests.test_request_key_is_bound_to_request) ... ok
+test_seeded_budget_accounting_against_integer_oracle (test_broker.BrokerTests.test_seeded_budget_accounting_against_integer_oracle) ... ok
+test_shared_parent_budget_with_concurrent_siblings (test_broker.BrokerTests.test_shared_parent_budget_with_concurrent_siblings) ... ok
+test_transcript_tampering_and_truncation (test_broker.BrokerTests.test_transcript_tampering_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.822s
+
+OK

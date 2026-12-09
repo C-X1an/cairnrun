@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208T062251-acd95415446b",
+  "source_commit": null,
+  "dirty": null,
+  "source_tree_sha256_before": "33d35e1534c8e2f308b57d5d576af4da7d97738b8faa7f2194ddc1893176bbdf",
+  "source_tree_sha256_after": "33d35e1534c8e2f308b57d5d576af4da7d97738b8faa7f2194ddc1893176bbdf",
+  "command": [
+    "/opt/pyvenv/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/reference",
+    "-v",
+    "-k",
+    "shared_parent_budget"
+  ],
+  "working_directory": "/mnt/data/cairnrun_handoff/public-repo/.local/negative-control-0c19f8lv",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "environment_values": "not captured"
+  },
+  "started_at": "2026-12-08T06:22:51.905666+00:00",
+  "ended_at": "2026-12-08T06:22:52.991245+00:00",
+  "duration_seconds": 1.0855890350001118,
+  "exit_code": 0,
+  "stop_reason": null,
+  "category": "negative-control-baseline",
+  "requirements": [],
+  "status": "PASS",
+  "interpretation": "Command status only; acceptance requires assertion review and appropriate real boundary.",
+  "stdout": "raw/20261208T062251-acd95415446b/stdout.txt",
+  "stderr": "raw/20261208T062251-acd95415446b/stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "7811a5f2cebff9e1c235295505c8d660c45c184b7b1d688d0b3006774e8943e1",
+  "retained_bytes": 232
+}

@@ -110,15 +110,27 @@ pub fn render_inspector_html(input: &InspectorInput<'_>) -> String {
 <style>
   :root {{ color-scheme: light dark; }}
   body {{ font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; max-width: 72rem; margin: 0 auto; padding: 1.25rem; color: #111827; background: #ffffff; }}
-  @media (prefers-color-scheme: dark) {{ body {{ color: #f3f4f6; background: #111827; }} table, th, td {{ border-color: #374151; }} pre, code {{ background: #1f2937; }} }}
+  a {{ color: #1d4ed8; }}
+  a:visited {{ color: #6d28d9; }}
   a:focus-visible, button:focus-visible, summary:focus-visible {{ outline: 3px solid #2563eb; outline-offset: 2px; }}
   nav ul {{ display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }}
   table {{ width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }}
   th, td {{ border: 1px solid #d1d5db; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; word-break: break-word; }}
   caption {{ font-weight: 700; text-align: left; margin-bottom: 0.4rem; }}
-  pre {{ margin: 0; white-space: pre-wrap; max-width: 28rem; padding: 0.25rem 0.4rem; background: #f3f4f6; }}
-  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f3f4f6; padding: 0.1rem 0.25rem; }}
+  pre {{ margin: 0; white-space: pre-wrap; max-width: 28rem; padding: 0.25rem 0.4rem; color: #111827; background: #f3f4f6; border-radius: 3px; }}
+  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: #111827; background: #f3f4f6; padding: 0.1rem 0.25rem; border-radius: 3px; }}
   .caveat {{ border-left: 4px solid #b45309; padding: 0.6rem 1rem; background: #fef3c7; color: #111827; }}
+  .caveat code {{ color: #111827; background: #fde68a; }}
+  @media (prefers-color-scheme: dark) {{
+    body {{ color: #f3f4f6; background: #111827; }}
+    a {{ color: #93c5fd; }}
+    a:visited {{ color: #c4b5fd; }}
+    a:focus-visible, button:focus-visible, summary:focus-visible {{ outline-color: #93c5fd; }}
+    table, th, td {{ border-color: #4b5563; }}
+    pre, code {{ color: #f9fafb; background: #1f2937; }}
+    .caveat {{ border-left-color: #f59e0b; background: #451a03; color: #fef3c7; }}
+    .caveat code {{ color: #fef3c7; background: #78350f; }}
+  }}
 </style>
 </head>
 <body>

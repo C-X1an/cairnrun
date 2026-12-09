@@ -1856,6 +1856,15 @@ fn ac021_hostile_html_and_logs() {
     assert!(html.contains("script-src 'none'"));
     assert!(html.contains("<a href=\"#main-content\">Skip to main content</a>"));
     assert!(html.contains("focus-visible"));
+    // Dark-mode media query must come AFTER base code/pre rules so contrast never collapses to 1:1.
+    let base_code_pos = html.find("code {").expect("base code rule");
+    let dark_media_pos = html
+        .find("@media (prefers-color-scheme: dark)")
+        .expect("dark mode rule");
+    assert!(
+        dark_media_pos > base_code_pos,
+        "dark-mode media query must follow base code/pre styles"
+    );
 
     let clean_log = sanitize_diagnostic("err\x1b[31m\r\n<raw>", 256);
     assert!(!clean_log.contains('\x1b'));

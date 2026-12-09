@@ -110,6 +110,7 @@
     "spec/requirements.json",
     "tests/reference/test_broker.py",
     "tests/tooling/test_tooling.py",
+    "verification/product/benchmark_ext4_summary.json",
     "verification/product/benchmark_smoke_summary.json",
     "verification/product/benchmark_summary.json",
     "verification/product/demo_summary.json",

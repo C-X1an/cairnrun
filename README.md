@@ -45,10 +45,9 @@ flowchart LR
 
 ## Verification & measurements
 - **Product verification (`make verify`):** `build`, `fmt`, `clippy -D warnings`, `typecheck`, `unit` (7), `integration` (12), `acceptance` (19 locked tests for `AC-001`..`AC-021`), `property` (400-step independent mathematical oracle), `fuzz` (2,000 seeds / 8,500 cases), `mutation` (7/7 isolated product negative controls killed, source unchanged), `security` (`cargo audit`, `cargo deny check`, 5 security tests), `benchmark-smoke`, and `demo`.
-- **Benchmarks (`make benchmark`, `--release`, 15,201 runs, 0 failures on Linux WSL2 `tmpfs` — see [BENCHMARKS.md](BENCHMARKS.md) for host & filesystem caveats):**
-  - Warm no-op p95: `26.17 ms` (`c=1`), `21.44 ms` (`c=4`), `40.16 ms` (`c=8`) vs `50 ms` target.
-  - Cancel & worker reap p95 (active effect-issuing guest): `9.34 ms` vs `250 ms` target (`100/100` active effects observed, `0` post-cancel effect violations).
-  - Overload (`8` active / `32` queued + `OVERLOADED` rejections): peak process-tree RSS `104.05 MiB` vs `2.0 GiB` target.
+- **Benchmarks (`make benchmark`, `--release`, 15,201 samples, 0 failures — see [BENCHMARKS.md](BENCHMARKS.md) for host & filesystem caveats):**
+  - Persistent `ext4` (`/dev/sdd`, real `synchronous=FULL` `fsync`): warm no-op p95 `12.82 ms` (`c=1`), `28.54 ms` (`c=4`), `61.89 ms` (`c=8`, `+11.89 ms` above `50 ms` target under serialized WAL `fsync` contention); `cancel_reap` p95 `6.39 ms` (`100/100` active effects, `0` post-cancel violations); overload peak RSS `103.71 MiB`.
+  - Bounded 8 GB `tmpfs` (isolating runtime/IPC overhead): warm no-op p95 `26.17 ms` (`c=1`), `21.44 ms` (`c=4`), `40.16 ms` (`c=8`); `cancel_reap` p95 `9.34 ms`; overload peak RSS `104.05 MiB`. Full `--release` `make benchmark` also passed on hosted GitHub Actions `ubuntu-24.04` (`workflow_dispatch` `48282028521`).
 - **Independent review (`P07`):** Read-only adversarial audit findings (`verification/reviews/T-070-findings.md`) and full remediation log (`verification/reviews/T-071-remediation.md`).
 
 ## Explore the documentation

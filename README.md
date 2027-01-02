@@ -1,63 +1,64 @@
-# CairnRun
+<h1 align="center"><img src="docs/assets/cairnrun-banner.svg" alt="CairnRun" width="1200"></h1>
 
-**Explicit authority. Durable local effects. Inspectable failure.**
+<p align="center"><strong>Run WebAssembly plugins with explicit permissions, durable local writes, and offline replay.</strong></p>
 
-A capability-scoped WebAssembly tool runner implemented in Rust (`1.100.1`) with Wasmtime (`=48.0.11`) and bundled SQLite (`3.54.1` via `rusqlite =0.43.0`, WAL + `synchronous=FULL`). Each guest module runs inside an isolated worker process with zero WASI/ambient host access, communicating through the `cairnrun_v1` ABI (`input_read`, `object_read`, `object_write`, `emit`) so every local object mutation, ancestor quota charge, and hash-chained transcript entry commits atomically in SQLite.
+<p align="center">
+  <a href="https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml"><img src="https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml/badge.svg?branch=main" alt="Verification on main"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-315b4f" alt="MIT license"></a>
+</p>
 
-> **Current status:** Rust/Wasmtime supervisor, broker, worker, CLI, offline replay/inspector, verification harness (`cairnrun-lab`), and reference model are implemented and verified under `make handoff-check`, `make verify`, `make benchmark`, and `make clean-verify`. Experimental local engineering runtime — no third-party security audit, hosted service, or production SLA is claimed.
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#verification-and-performance">Verification</a> · <a href="#documentation">Documentation</a>
+</p>
 
-[Quick start](#quick-start) | [Architecture](ARCHITECTURE.md) | [Threat model](THREAT_MODEL.md) | [Benchmarks](BENCHMARKS.md) | [Evidence](CLAIMS_EVIDENCE.md) | [Locked acceptance](ACCEPTANCE_SPEC.md)
+CairnRun is a single-host WebAssembly tool runner for plugins that need access to specific local objects. A guest might read one repository inventory and write a summary. Its grant defines which objects it can use, which operations it can perform, and how much it can spend. Guests have no WASI, filesystem, or network access through the runtime.
 
-## Why this exists
-A prompt can ask a tool to behave. A runtime must enforce what the tool can actually do. CairnRun's contribution is the authority and local-effect state machine: attenuated grant lineages, aggregate ancestor quotas, post-acknowledgement revocation/cancellation ordering, generation fencing, crash-safe atomic effect replay, and tamper-evident offline inspection. Wasmtime supplies the WebAssembly execution engine; it is not reinvented here.
+> **Project status:** Experimental Linux runtime. The local owner, kernel, Wasmtime engine, and broker are trusted. See the [threat model](THREAT_MODEL.md) and [scope of verification](LIMITATIONS.md).
 
 ## Quick start
-Linux x86_64 with Rust `1.100.1` (`rust-toolchain.toml`), Python 3.11+, Git, and Make; no external model, cloud account, or paid API.
+
+Use Linux x86_64 with [Rust 1.100.1](rust-toolchain.toml), a native C toolchain, Python 3.11+, Git, and Make. The first build needs access to the Rust toolchain and Cargo registries. The demo itself runs locally with synthetic data.
 
 ```sh
+git clone https://github.com/C-X1an/cairnrun.git
+cd cairnrun
 make bootstrap
-make handoff-check
 make demo
-make verify
 ```
 
-`make demo` runs the real Rust/Wasmtime supervisor and worker processes against synthetic seed `20261208` fixtures: an authorized guest reads the permitted inventory and emits a summary, a forbidden-handle guest is denied (`DENIED` / `-4`), revoking the parent grant immediately blocks child runs (`REVOKED`), and offline replay reproduces the allowed run with `0` live effects. Open `.local/demo/report.html` for the zero-JavaScript, CSP-locked static inspector.
+Open `.local/demo/report.html` in your browser to inspect the allowed run. The same demo exercises four outcomes.
 
-The executable Python reference model remains separately runnable (`make reference-test`, `make reference-demo`, `make reference-mutation`) as an independent behavioral contract, distinct from product `make verify`.
+| Step | What you’ll see |
+| --- | --- |
+| Allow | The guest reads `inventory` and writes a three-file summary to `summary_out`. |
+| Deny | An attempted read of the synthetic canary returns `DENIED`. |
+| Revoke | After the parent grant is revoked, a new child submission returns `REVOKED`. |
+| Replay | Offline replay matches the recorded journal head and executes zero live effects. |
 
-## Runtime architecture
-```mermaid
-flowchart LR
- Owner[Local owner CLI / RPC] --> S[Bounded supervisor]
- S --> W[Wasmtime 48.0.11 worker]
- W --> B[Serialized authority / effect broker]
- B --> D[(SQLite 3.54.1 WAL objects & journal)]
- D --> R[Offline replay & static HTML inspector]
-```
+[Follow the demo walkthrough](docs/demo/DEMO.md) or [inspect the recorded output](verification/product/demo_summary.json).
 
-| Boundary | Implemented guarantee | Important limit |
-|---|---|---|
-| Guest imports | Exact `cairnrun_v1` imports only (`wasm_relaxed_simd=false`, no WASI); module validation runs in a bounded subprocess | Not arbitrary native/Python execution |
-| Delegation | Child rights, TTL, and quotas cannot exceed any ancestor (max depth 8) | Local owner and broker remain trusted |
-| Revocation & cancel | Serialized SQLite commit bumps generation / deactivates grant; zero post-ack commits | Previously committed work cannot be undone |
-| Recovery | Identical committed `(run_id, ordinal)` returns its stored journal result without double charge | Not universal exactly-once external APIs |
-| Replay & inspection | SHA-256 hash chain over operation, object, status, argument digest, and response digest; verified for both `replayable` and `redacted` bundles | Hashes do not defeat a malicious local administrator |
+## How it works
 
-## Verification & measurements
-- **Product verification (`make verify`):** `build`, `fmt`, `clippy -D warnings`, `typecheck`, `unit` (7), `integration` (12), `acceptance` (19 locked tests for `AC-001`..`AC-021`), `property` (400-step independent mathematical oracle), `fuzz` (2,000 seeds / 8,500 cases), `mutation` (7/7 isolated product negative controls killed, source unchanged), `security` (`cargo audit`, `cargo deny check`, 5 security tests), `benchmark-smoke`, and `demo`.
-- **Benchmarks (`make benchmark`, `--release`, 15,201 samples, 0 failures — see [BENCHMARKS.md](BENCHMARKS.md) for host & filesystem caveats):**
-  - Persistent `ext4` (`/dev/sdd`, real `synchronous=FULL` `fsync`): warm no-op p95 `12.82 ms` (`c=1`), `28.54 ms` (`c=4`), `61.89 ms` (`c=8`, `+11.89 ms` above `50 ms` target under serialized WAL `fsync` contention); `cancel_reap` p95 `6.39 ms` (`100/100` active effects, `0` post-cancel violations); overload peak RSS `103.71 MiB`.
-  - Bounded 8 GB `tmpfs` (isolating runtime/IPC overhead): warm no-op p95 `26.17 ms` (`c=1`), `21.44 ms` (`c=4`), `40.16 ms` (`c=8`); `cancel_reap` p95 `9.34 ms`; overload peak RSS `104.05 MiB`. Full `--release` `make benchmark` also passed on hosted GitHub Actions `ubuntu-24.04` (`workflow_dispatch` `48282028521`).
-- **Independent review (`P07`):** Read-only adversarial audit findings (`verification/reviews/T-070-findings.md`) and full remediation log (`verification/reviews/T-071-remediation.md`).
+1. **The supervisor starts a Wasmtime worker for each run.** The guest uses the four-function [`cairnrun_v1` ABI](API_SPEC.md) and receives only run-local object handles.
+2. **The broker checks authority at commit time.** It checks the grant lineage, shared ancestor quotas, run state, and generation before an effect can commit. Revocation and cancellation prevent new effects after acknowledgement.
+3. **SQLite commits the effect, quota charges, and journal result together.** Recovery can reuse an identical recorded result under current authority without charging twice. An exported bundle supports effect-free offline replay with the matching engine configuration.
 
-## Explore the documentation
-| Product and contracts | Engineering and operations |
-|---|---|
-| [PRD and requirements](PRD.md) | [Architecture and decisions](ARCHITECTURE.md) |
-| [API, ABI and data](API_SPEC.md) | [Threat model](THREAT_MODEL.md) |
-| [Demo workflow](docs/demo/DEMO.md) | [Dependency decisions](DEPENDENCY_DECISIONS.md) |
-| [Acceptance criteria](ACCEPTANCE_SPEC.md) | [Deployment and recovery](DEPLOYMENT_AND_OPERATIONS.md) |
-| [Benchmarks](BENCHMARKS.md) | [Claims and evidence](CLAIMS_EVIDENCE.md) |
-| [Limitations](LIMITATIONS.md) | [Release audit](verification/release/T-080-release-audit.md) |
+[Read the architecture](ARCHITECTURE.md) for the process model, transaction sequence, and recovery behavior.
 
-Original code is MIT-licensed. Experimental engineering runtime; see [LIMITATIONS.md](LIMITATIONS.md) for scope and threat-model assumptions.
+## Verification and performance
+
+[GitHub Actions](https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml) runs the reference and tooling checks alongside the Rust product suite. The product suite includes locked acceptance tests, property checks, fuzzing, targeted negative controls, and the demo. Run `make handoff-check` for the reference and tooling gates, and see the [contributor guide](CONTRIBUTING.md) for `make verify` and clean-checkout reproduction.
+
+In the recorded Wasmtime 48.0.11 release benchmark, warm no-op p95 on persistent ext4 was **12.82 ms** with one concurrent run, **28.54 ms** with four, and **61.89 ms** with eight. Eight concurrent runs exceeded the **50 ms** target on that host. The [benchmark report](BENCHMARKS.md) includes the storage comparison, full distributions, and measured configuration. See the [runtime manifest](crates/cairnrun/Cargo.toml) for current dependency pins.
+
+## Documentation
+
+| I want to… | Start here |
+| --- | --- |
+| Run a guest or explore the ABI | [Demo walkthrough](docs/demo/DEMO.md) · [WAT fixtures](examples/guests/README.md) · [API and ABI](API_SPEC.md) |
+| Understand the runtime and its trust boundaries | [Architecture](ARCHITECTURE.md) · [Threat model](THREAT_MODEL.md) · [Limitations](LIMITATIONS.md) |
+| Trace requirements to results | [Product requirements](PRD.md) · [Locked acceptance](ACCEPTANCE_SPEC.md) · [Claims and evidence](CLAIMS_EVIDENCE.md) |
+| Deploy, back up, or restore a local installation | [Operations guide](DEPLOYMENT_AND_OPERATIONS.md) · [Linux service packaging](infra/README.md) |
+| Contribute or report a vulnerability | [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) |
+
+CairnRun is available under the [MIT License](LICENSE).

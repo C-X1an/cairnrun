@@ -1,5 +1,7 @@
 # Dependency decisions - researched 2026-12-08, Asia/Singapore
 
+This document records the original release decisions. See the [runtime manifest](crates/cairnrun/Cargo.toml) and [lockfile](Cargo.lock) for current pins, and the [verification workflow](https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml) for hosted runs.
+
 | Dependency | Decision and support strategy | License / maintenance | Risk, alternative and removal test |
 |---|---|---|---|
 | Rust | Pin 1.100.1 in rust-toolchain.toml. Official release dated 2026-11-27; install minimal plus rustfmt/clippy, one host target. | MIT/Apache-2.0 toolchain ecosystem; active official releases [S21] | No unsafe code in authority logic. Alternative Go is credible but embedding Wasmtime has stronger first-party Rust ergonomics. Removing Rust loses this implementation choice, not the security invariant. |
@@ -19,4 +21,4 @@ Original code license: MIT. Record transitive licenses using `cargo metadata --l
 Run runtime probe, disk preflight and registry/advisory check. Select the smallest compatible supported version, run `cargo generate-lockfile`, commit Cargo.lock, then all builds use `--locked`. Record toolchain, engine, SQLite and lock digest in evidence. Install only under project-owned CARGO_HOME/RUSTUP_HOME/TMPDIR; never clone upstream histories or download model weights. Stop new downloads at 12 GB and reserve 3 GB before builds. If 48.0.11 cannot be resolved, record the actual error and evidence; do not substitute a fake lockfile.
 
 ## CI setup contract
-The workflow installs Rust1.100.1 minimal plus rustfmt/clippy and the two pinned scanners on a disposable GitHub-hosted runner only. It has not been executed remotely in this handoff. Local setup must first satisfy actual disk enforcement; the install script refuses ordinary local execution rather than pretending polling guarantees the cap. Source/security pins must be rechecked before use. `make verify` includes a small benchmark smoke, not the full performance protocol; full benchmarks run explicitly or on workflow_dispatch.
+The workflow installs minimal Rust 1.100.1 with rustfmt, Clippy, and the two pinned scanners on a disposable GitHub-hosted runner. Its install script is scoped to that runner. Local setup requires an enforced disk limit. Recheck dependency pins and advisories before use. `make verify` includes the benchmark smoke protocol. Run `make benchmark` or dispatch the workflow manually for the full protocol.

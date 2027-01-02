@@ -1,9 +1,24 @@
-# Contributing
+# Contributing to CairnRun
 
-This repository contains both the Rust/Wasmtime CairnRun runtime (`crates/cairnrun`, `crates/cairnrun-lab`) and the independent Python reference model and verification tooling (`reference/`, `scripts/`, `tests/`). Read `PRD.md`, `ARCHITECTURE.md`, `THREAT_MODEL.md`, `API_SPEC.md`, and `ACCEPTANCE_SPEC.md` before modifying behavior.
+[Repository overview](README.md) · [Architecture](ARCHITECTURE.md) · [Security policy](SECURITY.md)
 
-Run `make handoff-check` for spec-lock integrity, reference contracts, tooling checks, public allowlist audit, and disk accounting. Run `make verify` for the full Rust/Wasmtime product suite (`build`, `fmt`, `lint`, `typecheck`, `unit`, `integration`, `acceptance`, `property`, `fuzz`, `mutation`, `security`, `benchmark-smoke`, `demo`), and `make clean-verify` to reproduce verification from a clean `git archive HEAD` checkout.
+The Rust runtime lives in [`crates/cairnrun`](crates/cairnrun), the Rust verification harness in [`crates/cairnrun-lab`](crates/cairnrun-lab), and the Python behavioral model in [`reference/`](reference/README.md). Start with the [product requirements](PRD.md), [threat model](THREAT_MODEL.md), [API specification](API_SPEC.md), and [locked acceptance criteria](ACCEPTANCE_SPEC.md) before changing behavior.
 
-Preserve the separation between reference checks and product checks. Add focused regression tests for every behavior change and a negative control for security/correctness invariants. Never weaken or delete locked acceptance tests (`spec/acceptance.json`, `spec/locks.json`, `crates/cairnrun/tests/acceptance_locked.rs`) to obtain a passing check; document genuine specification errors separately before changing locked behavior.
+## Choose a verification gate
 
-Use minimal, maintained, permissive-licensed dependencies pinned in `Cargo.lock` (`cargo audit` and `cargo deny check` must pass). Never commit secrets, personal data, generated caches (`.local/`), or private planning material. Public releases must update `public-files.json` and pass `scripts/public_audit.py` plus content/license/history review.
+| Command | What it covers |
+| --- | --- |
+| `make handoff-check` | Spec locks, Python reference contracts, tooling tests, public allowlist, and disk accounting |
+| `make verify` | Rust build, formatting, lint, typecheck, unit and integration tests, locked acceptance, properties, fuzzing, mutation, security, benchmark smoke, and demo |
+| `make clean-verify` | Product verification from a clean `git archive HEAD` checkout |
+
+The full product gates also require `cargo-audit` and `cargo-deny`. See the [quick-start prerequisites](README.md#quick-start) and [operations guide](DEPLOYMENT_AND_OPERATIONS.md) for the local environment. [GitHub Actions](https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml) defines the hosted tool installation and verification sequence.
+
+## Preserve the runtime contracts
+
+- Add focused regression coverage for behavior changes and a targeted negative control for critical security or correctness invariants. Use the real Wasm, process, IPC, or SQLite boundary when the requirement depends on it.
+- Preserve the [acceptance criteria](spec/acceptance.json), [spec locks](spec/locks.json), and [locked tests](crates/cairnrun/tests/acceptance_locked.rs). Document genuine specification errors before changing locked behavior.
+- Keep dependencies minimal, maintained, permissively licensed, and pinned in [Cargo.lock](Cargo.lock). Run `cargo audit` and `cargo deny check` through the product security gate.
+- Commit synthetic fixtures and reviewed public material only. Keep credentials, personal data, private planning, and generated `.local/` files outside Git.
+
+For a public release, update [the export allowlist](public-files.json), run `make public-audit`, and review content, licenses, and history before publishing.

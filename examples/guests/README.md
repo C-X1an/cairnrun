@@ -1,15 +1,17 @@
-# Original guest fixtures
+# WebAssembly guest fixtures
 
-These are original WAT source fixtures for the `cairnrun_v1` ABI, compiled and executed against Wasmtime in the Rust integration, acceptance, and security suites.
+[Run the demo](../../docs/demo/DEMO.md) · [Read the ABI](../../API_SPEC.md)
 
-- `noop.wat`: minimal valid guest returning 0.
-- `allowed-read.wat`: valid guest reading handle 0 via `cairnrun_v1.input_read`.
-- `triage-allowed.wat`: deterministic artifact-triage guest reading handle 0 and emitting summary bytes via `cairnrun_v1.emit`.
-- `forbidden-handle.wat`: guest attempting to read an unmapped/unauthorized handle (`999`).
-- `forbidden-import.wat`: hostile guest attempting to import `wasi_snapshot_preview1.proc_exit` (rejected before execution).
-- `out-of-bounds.wat`: hostile guest passing an out-of-bounds `(dst=65530, len=16)` linear-memory range.
-- `loop.wat`: infinite loop guest used only under configured Wasmtime fuel and supervisor wall-deadline limits.
-- `memory-grow.wat`: guest attempting to grow linear memory beyond `StoreLimits` bounds.
-- `bad-ordinal.wat`: guest skipping directly to ordinal `5` (rejected with `CONFLICT`).
+These original WAT modules exercise the `cairnrun_v1` ABI in the Rust integration, acceptance, and security suites.
 
-No native binaries or serialized precompiled engine artifacts are supplied.
+| Fixture | Behavior |
+| --- | --- |
+| [`noop.wat`](noop.wat) | Returns `0` without a host call. |
+| [`allowed-read.wat`](allowed-read.wat) | Reads handle `0` using `input_read`. |
+| [`triage-allowed.wat`](triage-allowed.wat) | Reads handle `0` and emits a deterministic summary. |
+| [`forbidden-handle.wat`](forbidden-handle.wat) | Attempts to read unauthorized handle `999`. |
+| [`forbidden-import.wat`](forbidden-import.wat) | Attempts to import `wasi_snapshot_preview1.proc_exit`. Validation rejects it before execution. |
+| [`out-of-bounds.wat`](out-of-bounds.wat) | Sends a linear-memory range outside the guest’s bounds. |
+| [`loop.wat`](loop.wat) | Loops indefinitely under configured fuel and wall-deadline limits. |
+| [`memory-grow.wat`](memory-grow.wat) | Attempts to exceed the configured linear-memory limit. |
+| [`bad-ordinal.wat`](bad-ordinal.wat) | Skips to ordinal `5`, which returns `CONFLICT`. |

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">CairnRun</title>
+  <desc id="desc">CairnRun wordmark beside a cairn on an evergreen topographic map.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102321"/>
+      <stop offset=".55" stop-color="#182e2a"/>
+      <stop offset="1" stop-color="#29443b"/>
+    </linearGradient>
+    <linearGradient id="rock" x1=".1" y1=".1" x2=".95" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f5d696"/>
+      <stop offset=".58" stop-color="#c18c60"/>
+      <stop offset="1" stop-color="#825648"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="1" y2=".45" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a87454"/>
+      <stop offset="1" stop-color="#583d35"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#65765a" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#65765a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9ba98a" stroke-opacity=".12"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="360" rx="20"/></clipPath>
+    <clipPath id="base"><path d="M746 286 765 268 807 256 846 254 887 244 943 251 994 259 1043 279 1053 294 1037 306 995 318 935 321 881 316 819 320 778 310 752 299Z"/></clipPath>
+    <clipPath id="lower"><path d="M793 246 808 228 839 214 876 211 910 199 952 207 987 216 1015 235 1011 249 970 259 916 263 874 257 830 265 801 257Z"/></clipPath>
+    <clipPath id="middle"><path d="M835 203 837 183 860 167 895 163 928 150 953 158 980 177 991 193 981 209 952 219 910 219 877 213 851 216Z"/></clipPath>
+    <clipPath id="upper"><path d="M868 155 870 134 889 120 914 112 938 116 956 129 959 145 946 160 921 171 896 168 877 170Z"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="url(#night)"/>
+    <ellipse cx="900" cy="177" rx="333" ry="255" fill="url(#glow)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <g fill="none" stroke="#b0bc8b" stroke-opacity=".22" stroke-width="1.15">
+      <path d="M508 367C606 341 624 312 659 275S699 196 753 167s122-24 164-63 20-85 111-124m-455 387c99-17 126-86 159-126 44-54 91-44 152-69 46-19 62-51 77-83s27-78 101-109m-433 387c73-19 97-70 123-106 42-56 92-52 154-78 48-20 64-51 83-91s31-75 103-112m-406 387c53-27 74-72 103-102 40-41 108-41 159-74 52-33 58-65 80-110s39-66 93-96m-376 382c59-49 63-102 143-122 70-17 104-52 126-92 26-48 32-122 141-167"/>
+      <path d="M607 161c64-84 144-18 218-84 37-33 33-76 98-108M583 151c63-99 147-51 211-94 29-20 47-65 94-88M559 144c65-112 130-72 207-109 27-13 48-50 87-66M540 137c63-134 160-89 221-123 21-11 38-31 56-45M537 99C601-10 690 14 743-15m-224 99C558 9 613-7 673-23"/>
+      <path d="M1024 333c112-38 52-118 116-187 21-23 43-28 82-35m-164 240c100-42 60-117 93-171 16-26 47-40 74-45m-142 234c111-51 45-158 142-203m-121 212c69-39 61-91 77-134 9-24 27-42 44-47m-82 187c58-37 44-99 82-130"/>
+      <path d="M-29 314c112-66 211-13 303 23 62 24 112 27 174 4m-478-2c105-60 194-16 277 19 61 26 124 41 191 18m-462-15c86-45 165-9 245 25m-251-93C86 215 203 294 292 322c76 24 124 24 170-4"/>
+    </g>
+    <rect x="22.5" y="22.5" width="1155" height="315" rx="11" fill="none" stroke="#a7b58e" stroke-opacity=".31"/>
+    <path d="M42 73V42h31m1054 0h31v31M42 287v31h31m1054 0h31v-31" fill="none" stroke="#a7b58e" stroke-opacity=".54"/>
+
+    <g transform="translate(909 170)">
+      <circle r="115" fill="#dcb477" fill-opacity=".075" stroke="#d2b278" stroke-opacity=".28"/>
+      <circle r="132" fill="none" stroke="#d2b278" stroke-opacity=".35" stroke-dasharray="1 6"/>
+      <path d="M-150 0h22m256 0h22M0-150v22m0 256v22" stroke="#cabb8c" stroke-opacity=".55"/>
+      <path d="M-80-81A114 114 0 0 1 67-93" fill="none" stroke="#ddba83" stroke-opacity=".65" stroke-width="1.2"/>
+      <circle cx="-80" cy="-81" r="3.1" fill="#e5b977"/>
+      <circle cx="67" cy="-93" r="2.1" fill="#e5b977" fill-opacity=".8"/>
+    </g>
+
+    <ellipse cx="899" cy="307" rx="184" ry="23" fill="#101d19" fill-opacity=".65"/>
+    <ellipse cx="894" cy="303" rx="145" ry="16" fill="#121c17" fill-opacity=".6"/>
+    <path d="M746 286 765 268 807 256 846 254 887 244 943 251 994 259 1043 279 1053 294 1037 306 995 318 935 321 881 316 819 320 778 310 752 299Z" fill="url(#rock)"/>
+    <g clip-path="url(#base)">
+      <path d="m751 283 43 7 41-7 48 3 49-9 53 4 61-6 12 36-117 21-182-7Z" fill="url(#shadow)"/>
+      <path d="m750 285 59 20 51-5 39 8 65-12 61 4 29-10-4 39-299 2Z" fill="#513d34" fill-opacity=".52"/>
+      <path d="m778 272 55-8 36 1 44-11 37 3m-151 17 32-5 41 1 42-9 56 3 34 9m-201 9 46-6 40 3 45-8 51 4" fill="none" stroke="#f2d1a0" stroke-opacity=".61" stroke-width="1.2"/>
+      <path d="m762 294 48 10 42-5 30 2m24 7 31-6 42 4 34-8m-233 16 72-4 29 4 39-4m44-19 44 2 24-6" fill="none" stroke="#edcc9b" stroke-opacity=".31" stroke-width="1.15"/>
+    </g>
+    <path d="M793 246 808 228 839 214 876 211 910 199 952 207 987 216 1015 235 1011 249 970 259 916 263 874 257 830 265 801 257Z" fill="url(#rock)"/>
+    <g clip-path="url(#lower)">
+      <path d="m796 242 38 5 45-10 35 6 51-10 49 0 6 23-97 16-113-3Z" fill="url(#shadow)"/>
+      <path d="m803 251 36 5 61-7 38 4 43-10 34-2m-192-9 40-9 26 0 30-8 39 5 28 8m-154 12 34-7 25-2 39-6 33 4" fill="none" stroke="#f5d7a9" stroke-opacity=".49" stroke-width="1.25"/>
+    </g>
+    <path d="M835 203 837 183 860 167 895 163 928 150 953 158 980 177 991 193 981 209 952 219 910 219 877 213 851 216Z" fill="url(#rock)"/>
+    <g clip-path="url(#middle)">
+      <path d="m834 193 27 3 34-9 32 6 31-7 28-3 11 30-86 16-76-10Z" fill="url(#shadow)"/>
+      <path d="m842 187 40-11 26 1 27-10 23 4m-104 31 37-6 31 5 31-9 33-1m-91 15 27 3 38-6" fill="none" stroke="#f1d09d" stroke-opacity=".5" stroke-width="1.4"/>
+    </g>
+    <path d="M868 155 870 134 889 120 914 112 938 116 956 129 959 145 946 160 921 171 896 168 877 170Z" fill="url(#rock)"/>
+    <g clip-path="url(#upper)">
+      <path d="m867 150 24-6 25 1 25-9 20-4 8 32-90 14Z" fill="url(#shadow)"/>
+      <path d="m876 138 27-12 22-3 15 5m-59 30 30-6 16 1 25-9" fill="none" stroke="#f8dbaa" stroke-opacity=".6" stroke-width="1.4"/>
+    </g>
+    <path d="M895 109 899 92 908 81 922 75 935 82 940 94 931 110 917 117 902 116Z" fill="url(#rock)"/>
+    <path d="m895 109 15-8 17-4 13-3-9 16-14 7-15-1Z" fill="url(#shadow)"/>
+    <path d="m902 98 10-10 12-3 7 3" fill="none" stroke="#fce0b1" stroke-opacity=".8" stroke-width="1.4"/>
+
+    <path d="M101 244h74" fill="none" stroke="#e9bb81" stroke-width="2.5"/>
+    <text x="91" y="213" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="121" font-weight="700" letter-spacing="-7" fill="#fbf1d9">CairnRun</text>
+  </g>
+</svg>

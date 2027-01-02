@@ -1,6 +1,6 @@
 # CairnRun contributor contract
 
-Purpose: capability-scoped WebAssembly execution (`cairnrun_v1` ABI on Wasmtime `=48.0.11`) with durable local SQLite (`3.54.1` WAL+FULL) effect semantics, generation fencing, and tamper-evident offline replay.
+Purpose: capability-scoped WebAssembly execution (`cairnrun_v1` ABI on Wasmtime) with durable local SQLite (`WAL` and `synchronous=FULL`) effect semantics, generation fencing, and tamper-evident offline replay. Use `crates/cairnrun/Cargo.toml` and `Cargo.lock` for current dependency pins.
 
 Authoritative order: `spec/acceptance.json` and `PRD.md`; `ARCHITECTURE.md`; `THREAT_MODEL.md`; `API_SPEC.md`; `EVALUATION.md`; `DEPLOYMENT_AND_OPERATIONS.md`. Preserve locked acceptance behavior and `spec/locks.json`. Raise a documented specification exception rather than weakening tests.
 

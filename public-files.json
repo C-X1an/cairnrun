@@ -70,6 +70,8 @@
     "docs/adr/003-replay.md",
     "docs/adr/004-product-scope.md",
     "docs/adr/005-evidence.md",
+    "docs/assets/cairnrun-banner.svg",
+    "docs/assets/warm-noop-p95.svg",
     "docs/demo/DEMO.md",
     "examples/guests/README.md",
     "examples/guests/allowed-read.wat",

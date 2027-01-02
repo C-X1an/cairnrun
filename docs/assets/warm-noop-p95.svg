@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" role="img" aria-labelledby="title desc">
+  <title id="title">Warm no-op latency by concurrency</title>
+  <desc id="desc">Persistent ext4 and RAM-backed tmpfs p95 in milliseconds respectively: 12.82 and 26.17 at concurrency 1, 28.54 and 21.44 at 4, and 61.89 and 40.16 at 8. Only ext4 at concurrency 8 went above the 50 ms target.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102321"/>
+      <stop offset="1" stop-color="#243e36"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="344" rx="16" fill="url(#panel)"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#f9efd8">
+    <text x="28" y="51" font-size="33" font-weight="650">Warm no-op latency</text>
+    <text x="690" y="51" font-size="23" text-anchor="end" fill="#c3d4c0">p95 in milliseconds</text>
+    <g font-size="24" fill="#e4ebd8" font-weight="600">
+      <text x="29" y="120">c = 1</text>
+      <text x="29" y="188">c = 4</text>
+      <text x="29" y="256">c = 8</text>
+    </g>
+    <path d="M94 80v190m160-190v190m160-190v190m160-190v190" stroke="#adbc9f" stroke-opacity=".22"/>
+    <path d="M494 81v192m15 40h24" stroke="#f6e3b6" stroke-width="2" stroke-dasharray="5 5"/>
+    <g fill="#edbc82">
+      <rect x="94" y="91" width="102.56" height="17" rx="3"/>
+      <rect x="94" y="159" width="228.32" height="17" rx="3"/>
+      <rect x="94" y="227" width="495.12" height="17" rx="3"/>
+      <rect x="29" y="307" width="22" height="13" rx="3"/>
+    </g>
+    <g fill="#9cb99b">
+      <rect x="94" y="118" width="209.36" height="17" rx="3"/>
+      <rect x="94" y="186" width="171.52" height="17" rx="3"/>
+      <rect x="94" y="254" width="321.28" height="17" rx="3"/>
+      <rect x="254" y="307" width="22" height="13" rx="3"/>
+    </g>
+    <g font-size="23" font-weight="650">
+      <text x="205" y="108">12.82</text>
+      <text x="312" y="135">26.17</text>
+      <text x="331" y="176">28.54</text>
+      <text x="274" y="203">21.44</text>
+      <text x="599" y="244">61.89</text>
+      <text x="425" y="271">40.16</text>
+    </g>
+    <g font-size="22" fill="#e4ebd8">
+      <text x="61" y="321">Persistent ext4</text>
+      <text x="286" y="321">RAM-backed tmpfs</text>
+      <text x="543" y="321" fill="#f6e3b6">50 ms target</text>
+    </g>
+  </g>
+</svg>

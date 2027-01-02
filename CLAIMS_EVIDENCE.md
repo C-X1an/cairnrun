@@ -1,6 +1,10 @@
 # Claims and evidence boundary
 
-| Claim | Current status | Evidence and scope |
+[Repository overview](README.md) · [Current verification workflow](https://github.com/C-X1an/cairnrun/actions/workflows/ci.yml) · [Benchmark report](BENCHMARKS.md)
+
+This table records evidence from the original release, which used Wasmtime 48.0.11 and SQLite 3.54.1. The [runtime manifest](crates/cairnrun/Cargo.toml) and [lockfile](Cargo.lock) reflect subsequent dependency updates. Follow the current verification workflow above for checks on `main`.
+
+| Claim | Recorded status | Evidence and scope |
 |---|---|---|
 | Transactional reference broker passes 15 specified tests | PASS, reference only | `verification/reference/checks.json`, `make handoff-check`, GitHub Actions `reference-and-tooling` (`148226835100`) |
 | Three targeted reference defects are detected and restoration passes | PASS, reference only | `verification/reference/negative_controls.json`; not a whole-program mutation score |
